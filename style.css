@@ -187,3 +187,105 @@ footer {
   .hero { padding: 24px 6%; background-position: center top; }
   main { padding: 20px 6% 70px; }
 }
+
+
+/* Zusätzliche Kaigaku-Effekte */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(115deg, transparent 0 47%, rgba(56,189,248,.20) 48%, transparent 49% 100%),
+    linear-gradient(68deg, transparent 0 62%, rgba(125,211,252,.13) 63%, transparent 64% 100%);
+  background-size: 420px 420px, 680px 680px;
+  animation: lightningMove 28s linear infinite;
+  opacity: .28;
+  pointer-events: none;
+  z-index: -4;
+}
+
+@keyframes lightningMove {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 900px 520px, -680px 780px; }
+}
+
+.hero { background-attachment: fixed; }
+
+.storm-flash {
+  position: fixed;
+  inset: 0;
+  background: #7dd3fc;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  animation: flash 3.8s ease-in-out infinite;
+}
+
+@keyframes flash {
+  0%, 82%, 100% { opacity: 0; }
+  84% { opacity: .12; }
+  85% { opacity: .02; }
+  87% { opacity: .18; }
+  90% { opacity: 0; }
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -3;
+}
+
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow: 0 0 14px #38bdf8, 0 0 28px rgba(56,189,248,.6);
+  animation: sparkFloat linear infinite;
+  opacity: .72;
+}
+
+@keyframes sparkFloat {
+  from { transform: translateY(110vh) translateX(0) scale(.6); opacity: 0; }
+  15% { opacity: .78; }
+  85% { opacity: .78; }
+  to { transform: translateY(-10vh) translateX(55px) scale(1.15); opacity: 0; }
+}
+
+h2 {
+  text-shadow:
+    0 0 10px rgba(56,189,248,.75),
+    0 0 22px rgba(14,165,233,.45),
+    0 0 42px rgba(37,99,235,.28);
+}
+
+.card, .grid article {
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.card:hover, .grid article:hover {
+  transform: translateY(-8px);
+  border-color: rgba(125,211,252,.65);
+  box-shadow: 0 24px 70px rgba(0,0,0,.44), 0 0 34px rgba(56,189,248,.22), inset 0 0 30px rgba(14,165,233,.08);
+}
+
+.divider {
+  height: 2px;
+  max-width: 940px;
+  margin: 14px auto;
+  background: linear-gradient(90deg, transparent, rgba(125,211,252,.95), rgba(37,99,235,.85), transparent);
+  box-shadow: 0 0 18px rgba(56,189,248,.75);
+  border-radius: 999px;
+}
+
+.accent-card {
+  border-color: rgba(56,189,248,.42);
+  background: linear-gradient(135deg, rgba(8,13,28,.86), rgba(12,27,58,.76));
+}
+
+@media (max-width: 850px) {
+  .hero { background-attachment: scroll; }
+}
