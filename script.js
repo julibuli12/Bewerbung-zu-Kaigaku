@@ -6,6 +6,6 @@ const observer = new IntersectionObserver((entries) => {
       entry.target.classList.add('active');
     }
   });
-}, { threshold: 0.14 });
+}, { threshold: 0.15 });
 
 reveals.forEach(section => observer.observe(section));
